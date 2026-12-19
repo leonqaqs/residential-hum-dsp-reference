@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "source": "https://noisedecoder.com",
+  "disclaimer": "Physical mechanism families only. Frequency alone never proves one specific appliance without controlled A/B verification; uncalibrated smartphone dBFS never equals statutory dB SPL.",
+  "mechanism_families": [
+    {
+      "id": "mains_grid_locked",
+      "name": "AC Mains Grid-Locked Hum (Magnetostriction & Coil Vibration)",
+      "regions": {
+        "US_CA_60Hz": {
+          "fundamental_hz": 60.0,
+          "harmonics_hz": [60.0, 120.0, 180.0],
+          "tolerance_hz": 0.2
+        },
+        "UK_EU_AU_50Hz": {
+          "fundamental_hz": 50.0,
+          "harmonics_hz": [50.0, 100.0, 150.0],
+          "tolerance_hz": 0.2
+        }
+      },
+      "waterfall_behavior": "Razor-straight vertical lines locked to grid frequency; 2x mains (100/120 Hz) often stronger than 1x in transformers.",
+      "typical_candidates": [
+        "Doorbell or low-voltage lighting transformers",
+        "Magnetic ballasts, dimmer coils, and distribution transformers",
+        "Stalled or heavily loaded AC motor coils"
+      ],
+      "safe_ab_verification": "Turn off suspect appliances at thermostat/wall switch first, then toggle controlled branch breakers/MCBs without opening panel covers."
+    },
+    {
+      "id": "induction_motor_slip",
+      "name": "Fixed-Speed AC Induction Motor Slip",
+      "regions": {
+        "US_CA_60Hz": {
+          "two_pole_range_hz": [57.0, 59.5],
+          "four_pole_range_hz": [28.0, 29.7],
+          "example_hz": 58.4,
+          "example_2x_hz": 116.8
+        },
+        "UK_EU_AU_50Hz": {
+          "two_pole_range_hz": [47.0, 49.5],
+          "four_pole_range_hz": [23.5, 24.8],
+          "example_hz": 48.2,
+          "example_2x_hz": 96.4
+        }
+      },
+      "waterfall_behavior": "Steady vertical line sitting 1-3 Hz below synchronous mains speed (Hz = RPM / 60), often paired with a 2x harmonic.",
+      "typical_candidates": [
+        "Hydronic heating and combi-boiler circulation pumps",
+        "Fixed-speed refrigerator compressors",
+        "Exhaust fans, air-handler blowers, and booster pumps"
+      ],
+      "safe_ab_verification": "Wait 3-5 min for US/CA HVAC short-cycle delays or 2-5 min for UK/AU combi-boiler pump overrun; use light unoccluded phone-edge surface contact on cool pipes/walls."
+    },
+    {
+      "id": "vfd_inverter_drift",
+      "name": "Variable-Speed Inverter / VFD Pitch Ramp",
+      "frequency_range_hz": [25.0, 180.0],
+      "waterfall_behavior": "Curved or stepped diagonal tracks that slide smoothly up or down in frequency as thermal or pressure load changes.",
+      "typical_candidates": [
+        "Inverter heat pumps and mini-split outdoor condensers",
+        "Variable-speed inverter refrigerators (often run continuously at low speed)",
+        "Variable-speed ECM furnace blowers and pool pumps"
+      ],
+      "safe_ab_verification": "Compare window open vs. closed (shield mic from outdoor breeze) and log overnight duty-cycle waterfall over 8-12 hours."
+    }
+  ],
+  "overnight_duty_cycle_signatures": [
+    {
+      "pattern": "15-30 min ON repeating every 60-120 min",
+      "likely_class": "Thermostatically controlled cycles (refrigerator compressor, heat-pump setback, hydronic circulation loop)"
+    },
+    {
+      "pattern": "30 sec - 2 min short bursts",
+      "likely_class": "Sump pump or condensate pump discharge cycles"
+    },
+    {
+      "pattern": "2-5 min bursts",
+      "likely_class": "Domestic water pressure booster or UK/AU combi-boiler pump overrun"
+    },
+    {
+      "pattern": "Strict top-of-the-hour starts (e.g., 01:00, 03:00, 05:00)",
+      "likely_class": "Building automation system (BAS) timers or commercial defrost schedules"
+    }
+  ]
+}

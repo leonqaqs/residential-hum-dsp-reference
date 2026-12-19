@@ -1,0 +1,19 @@
+frequency_hz,a_weighting_db,c_weighting_db,z_weighting_db,c_minus_a_db,notes
+20.0,-50.5,-6.2,0.0,44.3,Sub-bass infrasonic boundary; heavy phone MEMS mic roll-off
+25.0,-44.7,-4.4,0.0,40.3,Large HVAC chillers and heavy structural rumble
+31.5,-39.5,-3.0,0.0,36.5,Standard ISO 1/3-octave band; sub-bass room modes
+40.0,-34.6,-2.0,0.0,32.6,Common axial room mode in 4.2-4.3 m bedrooms
+50.0,-30.3,-1.3,0.0,29.0,UK/EU/AU AC mains fundamental (exact IEC 61672-1)
+60.0,-27.1,-0.9,0.0,26.2,US/CA AC mains fundamental (exact IEC 61672-1)
+63.0,-26.2,-0.8,0.0,25.4,Standard ISO 1/3-octave band (often confused with 60 Hz)
+80.0,-22.5,-0.5,0.0,22.0,Approximate lower roll-off knee of typical smartphone MEMS mics
+100.0,-19.1,-0.3,0.0,18.8,UK/EU/AU 2x mains harmonic (transformer magnetostriction)
+120.0,-16.7,-0.2,0.0,16.5,US/CA 2x mains harmonic (transformer magnetostriction)
+125.0,-16.1,-0.2,0.0,15.9,Standard ISO 1/3-octave band; WHO/DEFRA 15 dB C-A threshold
+150.0,-14.0,-0.1,0.0,13.9,UK/EU/AU 3x mains harmonic
+160.0,-13.4,-0.1,0.0,13.3,Standard ISO 1/3-octave band
+180.0,-12.0,-0.1,0.0,11.9,US/CA 3x mains harmonic
+200.0,-10.9,0.0,0.0,10.9,Upper residential hum / small motor fan band
+250.0,-8.6,0.0,0.0,8.6,Upper bound of typical residential low-frequency waterfall
+500.0,-3.2,0.0,0.0,3.2,Mid-bass transition
+1000.0,0.0,0.0,0.0,0.0,IEC 61672-1 reference frequency (all curves intersect)
