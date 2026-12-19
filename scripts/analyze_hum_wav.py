@@ -96,8 +96,8 @@ def main() -> int:
     db_band = db[mask]
     floor_db = float(np.median(db_band))
 
-    # Simple local-maxima peak finder with 2 Hz minimum spacing
-    min_sep = max(1, int(round(2.0 / df)))
+    # Simple local-maxima peak finder with 0.8 Hz minimum spacing
+    # (preserves 1-3 Hz induction-motor slip peaks adjacent to 50/60 Hz mains)
     peaks = []
     for i in range(1, len(db_band) - 1):
         if db_band[i] > db_band[i - 1] and db_band[i] >= db_band[i + 1]:
@@ -109,7 +109,7 @@ def main() -> int:
 
     selected = []
     for prom, f, level in peaks:
-        if all(abs(f - sf) >= 2.0 for _, sf, _ in selected):
+        if all(abs(f - sf) >= 0.8 for _, sf, _ in selected):
             selected.append((prom, f, level))
         if len(selected) >= args.top:
             break

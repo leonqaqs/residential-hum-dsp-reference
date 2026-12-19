@@ -6,7 +6,10 @@ Includes:
 - **Exact IEC 61672-1 A/C/Z weighting table** (`data/iec61672_weighting_table.csv`) explaining why standard `dBA` meters miss `50/60 Hz` household hums.
 - **Physical hum mechanism reference** (`data/household_hum_signatures.json`) covering `60 Hz` (US/Canada) and `50 Hz` (UK/EU/Australia) power-grid harmonics, induction-motor slip, inverter/VFD pitch drift, and room standing waves.
 - **Standalone Python Welch PSD script** (`scripts/analyze_hum_wav.py`) using only the Python standard library + `numpy` to extract sub-Hz peaks from unprocessed WAV recordings.
+- **Synthetic test fixture & spectrum comparison** (`examples/synthetic_60hz_mains_and_motor_slip.wav`, `docs/unweighted_vs_a_weighted_psd.png`) demonstrating `60.0 Hz` grid hum vs. `58.4 Hz` induction-motor slip and IEC 61672-1 A-weighting roll-off.
 - **Objective cross-platform tool comparison** (Android, iOS, and Web) with explicit hardware and legal boundaries.
+
+![Unweighted Welch PSD vs. IEC 61672-1 A-weighting showing 58.4 Hz motor slip separated from 60.0 Hz mains](docs/unweighted_vs_a_weighted_psd.png)
 
 ---
 
@@ -56,12 +59,24 @@ Run [`scripts/analyze_hum_wav.py`](scripts/analyze_hum_wav.py) on any uncompress
 
 ```bash
 pip install numpy
-python3 scripts/analyze_hum_wav.py bedroom_baseline.wav --grid 60
+python3 scripts/analyze_hum_wav.py examples/synthetic_60hz_mains_and_motor_slip.wav --grid 60 --top 5
 # For UK / EU / Australia (50 Hz mains):
 python3 scripts/analyze_hum_wav.py bedroom_baseline.wav --grid 50
 ```
 
-Output includes top narrowband peaks (`20-250 Hz`), peak prominence above local floor, relative `dBFS` level, and whether each peak aligns with `1x/2x/3x` AC mains or falls in the `1-3 Hz` induction-motor slip zone.
+Expected output on the bundled synthetic demo (24 kHz PCM, 12.0 s, 0.18 Hz bin width):
+
+```text
+ Peak (Hz) | Level (dBFS/Hz) | Prominence | Mechanism Hint (60 Hz Grid)
+----------------------------------------------------------------------------------
+    120.00 |           -23.1 |     +63.1 dB | Grid-locked (2x 60 Hz mains)
+     60.00 |           -27.9 |     +58.2 dB | Grid-locked (1x 60 Hz mains)
+     58.40 |           -28.8 |     +57.3 dB | Induction motor slip (2-pole, ~3504 RPM)
+    180.00 |           -32.5 |     +53.7 dB | Grid-locked (3x 60 Hz mains)
+    116.80 |           -33.6 |     +52.5 dB | Non-grid / variable-speed / room-mode candidate
+```
+
+Output includes top narrowband peaks (`20-250 Hz`), peak prominence above local floor, relative `dBFS` level, and whether each peak aligns with `1x/2x/3x` AC mains or falls in the `1-3 Hz` induction-motor slip zone. Minimum peak spacing is `0.8 Hz` so slip peaks next to `50/60 Hz` mains are preserved.
 
 ---
 
